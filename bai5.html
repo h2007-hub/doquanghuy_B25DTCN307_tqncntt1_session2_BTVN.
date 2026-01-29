@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý sách theo trạng thái và năm xuất bản</title>
+</head>
+<body>
+
+<script>
+  let tenSach = prompt("Nhập tên sách:");
+  let trangThai = prompt('Nhập trạng thái sách (có sẵn / đã mượn):');
+  let namXB = prompt("Nhập năm xuất bản:");
+
+  tenSach = (tenSach ?? "").trim().replace(/\s+/g, " ");
+  trangThai = (trangThai ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+  namXB = parseInt(namXB, 10);
+
+  const currentYear = new Date().getFullYear();
+
+  const trangThaiHopLe =
+    trangThai === "có sẵn" || trangThai === "co san" ||
+    trangThai === "đã mượn" || trangThai === "da muon";
+
+  if (!tenSach || !trangThaiHopLe || Number.isNaN(namXB)) {
+    console.log('Dữ liệu không hợp lệ. Hãy nhập đúng tên sách, trạng thái ("có sẵn"/"đã mượn") và năm xuất bản.');
+  } else {
+    if (trangThai === "co san") trangThai = "có sẵn";
+    if (trangThai === "da muon") trangThai = "đã mượn";
+
+    const soNam = currentYear - namXB; 
+    let thongBao = "";
+
+    if (trangThai === "có sẵn" && soNam <= 5) {
+      thongBao = "Sách này mới và có sẵn để mượn";
+    } else if (trangThai === "đã mượn" && soNam <= 10) {
+      thongBao = "Sách này đã mượn nhưng khá mới, có thể mượn lại sau";
+    } else if (trangThai === "đã mượn" && soNam > 10) {
+      thongBao = "Sách này đã mượn và khá cũ";
+    } else if (trangThai === "có sẵn" && soNam > 5) {
+      thongBao = "Sách này có sẵn nhưng đã lâu năm";
+    }
+
+    console.log("Tên sách:", tenSach);
+    console.log("Trạng thái:", trangThai);
+    console.log("Năm xuất bản:", namXB);
+    console.log("Thông báo:", thongBao);
+  }
+</script>
+
+</body>
+</html>

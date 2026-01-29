@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+</head>
+<body>
+
+<script>
+  let tenSach = prompt("Nhập tên sách:");
+  let tacGia = prompt("Nhập tên tác giả:");
+  let namXB = prompt("Nhập năm xuất bản:");
+
+  tenSach = (tenSach ?? "").trim().replace(/\s+/g, " ");
+  tacGia  = (tacGia  ?? "").trim().replace(/\s+/g, " ");
+
+  namXB = parseInt(namXB, 10);
+  const currentYear = new Date().getFullYear();
+
+  if (!tenSach || !tacGia || Number.isNaN(namXB)) {
+    console.log("Dữ liệu không hợp lệ.");
+  } else {
+    let thongBao = "";
+    if (namXB === currentYear) thongBao = "Đây là sách mới!";
+    else if (namXB >= currentYear - 5) thongBao = "Sách khá mới";
+    else thongBao = "Sách đã cũ";
+
+    console.log("Tên sách:", tenSach);
+    console.log("Tác giả:", tacGia);
+    console.log("Năm XB:", namXB);
+    console.log("Kết luận:", thongBao);
+  }
+</script>
+
+</body>
+</html>

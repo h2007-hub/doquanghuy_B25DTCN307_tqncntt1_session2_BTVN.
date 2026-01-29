@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý sách mượn theo mức độ yêu thích</title>
+</head>
+<body>
+
+<script>
+  let tenSach = prompt("Nhập tên sách:");
+  let tenNguoiMuon = prompt("Nhập tên người mượn:");
+  let mucDo = prompt("Nhập mức độ yêu thích (1-5):");
+
+  tenSach = (tenSach ?? "").trim().replace(/\s+/g, " ");
+  tenNguoiMuon = (tenNguoiMuon ?? "").trim().replace(/\s+/g, " ");
+
+  mucDo = parseInt(mucDo, 10);
+
+  if (!tenSach || !tenNguoiMuon || Number.isNaN(mucDo) || mucDo < 1 || mucDo > 5) {
+    console.log("Dữ liệu không hợp lệ. Hãy nhập đầy đủ và mức độ yêu thích từ 1 đến 5.");
+  } else {
+    if (mucDo === 5 || mucDo === 4) {
+      console.log("Đây là cuốn sách yêu thích của bạn, hãy đọc ngay!");
+    } else if (mucDo === 3) {
+      console.log("Sách này khá ổn, có thể mượn");
+    } else { 
+      console.log("Sách này bạn có thể cân nhắc mượn lại sau");
+    }
+
+    console.log("Tên sách:", tenSach);
+    console.log("Người mượn:", tenNguoiMuon);
+    console.log("Mức độ yêu thích:", mucDo);
+  }
+</script>
+
+</body>
+</html>

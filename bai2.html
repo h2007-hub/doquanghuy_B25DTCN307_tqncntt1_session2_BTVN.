@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý số lượng sách</title>
+</head>
+<body>
+
+<script>
+  let soLuongSach;
+
+  while (true) {
+    let input = prompt("Nhập số lượng sách trong thư viện:");
+
+    if (input === null) {
+      console.log("Bạn đã hủy nhập.");
+      break;
+    }
+
+    soLuongSach = parseInt(input, 10);
+
+    if (!Number.isNaN(soLuongSach) && soLuongSach >= 0) {
+      break; 
+    } else {
+      alert("Vui lòng nhập MỘT SỐ nguyên hợp lệ (>= 0)!");
+    }
+  }
+
+  if (soLuongSach !== undefined && !Number.isNaN(soLuongSach)) {
+    if (soLuongSach < 10) {
+      console.log("Thư viện có ít sách");
+    } else if (soLuongSach <= 20) {
+      console.log("Thư viện có số lượng sách vừa đủ");
+    } else {
+      console.log("Thư viện có nhiều sách");
+    }
+  }
+</script>
+
+</body>
+</html>
